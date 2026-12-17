@@ -22,14 +22,14 @@ HAKKE is free, open-source firmware that turns the M-VAVE FM-1 into a 90s Rotter
 
 The package is also attached to each [release](../../releases) as `hakke-X.Y.fwsc`.
 
-Identity: `FM-1_42553` plus the version digits (1.0 is `FM-1_42553010000`). It supports both FM-1 flash chips (`0x856014` and `0xB36014`).
+Identity: `FM-1_29` plus the version digits (1.0.1 is `FM-1_29010001`). It supports both FM-1 flash chips (`0x856014` and `0xB36014`).
 
 ## Building
 
 HAKKE is an app for [fm1-base](https://github.com/charlesvestal/fm1-base). With fm1-base checked out:
 
 ```
-python tools/build.py /path/to/hakke --release 1.0   # build/hakke-1.0.fwsc
+python tools/build.py /path/to/hakke --release 1.0.1   # build/hakke-1.0.1.fwsc
 python tools/build.py /path/to/hakke --host          # the simulator, for tests/
 ```
 

@@ -1,6 +1,6 @@
 # HAKKE build settings (tools/build.py)
 name = "HAKKE"
-id_prefix = "FM-1_42553"
+id_prefix = "FM-1_29"
 usb_manufacturer = "HAKKE"
 usb_product = "HAKKE FM-1"
 o2 = []

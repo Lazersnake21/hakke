@@ -1,7 +1,8 @@
 {
+  "verify": "hub-cafb148f",
   "displayname": "HAKKE",
   "what": "A 90s Rotterdam gabber groovebox with techno sounds as an option. Ten-part 16-step sequencer, eight songs that save, twelve two-bar drops or random, random tonal patterns, per-sound delay, reverb, pan and kick pump, and black-key performance effects. All sounds synthesized.",
-  "author": "DTMZ",
+  "author": "Daniel Zeug",
   "kinds": [
     "groove"
   ],
