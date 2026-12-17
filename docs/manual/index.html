@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAKKE: HAKKE 1.0 for the M-VAVE FM-1</title>
+<meta name="description" content="HAKKE 1.0 for the M-VAVE FM-1 for HAKKE, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">HAKKE</a>
+<h1>HAKKE 1.0 for the M-VAVE FM-1</h1>
+<p>HAKKE is a 90s Rotterdam gabber machine for the FM-1. Version 1.0, the first full release, has the full gabber and hardcore kit and also acid, schranz and hard industrial techno sounds for 134–150 BPM, so one instrument can cover gabber, hardcore, techno and house. It's a straight 16-step sequencer with ten parts (KICK, SNARE, CLAP, HAT, OPEN, BREAK, HOOVER, STAB, LEAD, FX), eight song slots, twelve two-bar drops, per-sound delay, reverb, pan and kick pump, and eleven black-key performance effects.</p>
+<p>Status: 1.0, the first full release. Saves from the 0.x test builds won't load. HAKKE keeps its songs in its own area of the FM-1's flash and can't read projects saved by other firmwares, so back up your current firmware's work before you install it. Every sound is synthesized; it carries no samples.</p>
+<div class="figs"><figure class="shot"><img src="img/screen-main.png" alt="Boot screen](img/screen-boot.png) ![Main page" loading="lazy"><figcaption>Boot screen](img/screen-boot.png) ![Main page</figcaption></figure></div>
+<h2 id="features">Features</h2>
+<ul><li>Blank slate. There are no preset patterns. Every song starts empty with the HUMANOID gabber kit loaded at 175 BPM; pressing PLAY on an empty song plays nothing until you write steps.</li><li>Eight songs. Each song slot keeps its four sections (A–D), all the sounds and effect settings, mutes, tempo and key. SAVE stores the open song to flash and reads it back to check it. At power-on HAKKE opens the song you used last.</li><li>Drops. DROP (the old BUILD key) is always two bars and has twelve kinds, or RANDOM, which picks a different one each time. Afterwards it goes to the next section (A to B, B to C, C to D, D to A), not always to D.</li><li>Free section scroll. While playing, OCT-/OCT+ and ALGO move the queued section as far as you like (A straight to C, B to D). The switch still waits for the end of the bar.</li><li>Random sequences. On the STEPS page of a tonal part (HOOVER, STAB, LEAD, FX), press SEQ again to generate a new pattern. Each press is different.</li><li>Techno sounds on every part (see the sound table), including a rumble kick, 303-style acid and schranz hats.</li><li>Per-sound DELAY, REVERB, PAN and kick PUMP (sidechain-style ducking), plus global delay time, feedback and reverb size.</li><li>The boot: HAKKE in big orange block letters flickers on, then shakes and flashes to a 175 BPM kick. It takes about 2.6 s; pressing PLAY skips it.</li></ul>
+<h2 id="quick-start">Quick start</h2>
+<ol><li>Power on. The screen shows SONG 1 and EMPTY if nothing is saved there yet.</li><li>Press SEQ. The white keys are the 16 steps of the selected part (KICK first). Press white keys 1, 5, 9 and 13 for a four-on-the-floor kick.</li><li>Turn SELECT to pick another part and write its steps. On a tonal part, press SEQ again for a random pattern.</li><li>Press PLAY. Press SAVE to keep the song; the SAVE light stays on while there are unsaved changes, and the header shows SONG n *.</li><li>To open another song, turn PRESET to browse SONG 1–8, then press REC.</li></ol>
+<h2 id="songs-and-saving">Songs and saving</h2>
+<ul><li>SAVE writes the open song to its slot, then reads it back. The screen says SAVED SONG n, or SAVE FAILED if the read-back doesn't match (try again).</li><li>Saved songs survive switching off. In the simulator a pattern was written, saved, powered off and on, and was still there; the same with two songs, a reboot and switching between them. Unsaved changes are lost at power-off.</li><li>Loading a song while playing switches immediately and keeps time, starting from that song's saved section.</li><li>SEL + LFO clears the selected part in the current section. SEL + ENV copies the current section to the next one, which is a quick way to build B, C and D from A.</li></ul>
+<h2 id="the-keyboard">The keyboard</h2>
+<p>The 27 keys run from F3 to G5.</p>
+<h3 id="white-keys-on-the-main-and-sound-pages">White keys on the MAIN and SOUND pages</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table: White keys on the MAIN and SOUND pages (Key, Does)"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 (white 1–10)</td><td>Mute or unmute KICK, SNARE, CLAP, HAT, OPEN, BREAK, HOOVER, STAB, LEAD, FX</td></tr><tr><td>B4 (white 11)</td><td>Select the previous part</td></tr><tr><td>C5 (white 12)</td><td>Select the next part</td></tr><tr><td>D5 E5 F5 G5 (white 13–16)</td><td>Section A, B, C, D</td></tr></tbody></table></div>
+<h3 id="black-keys-performance-every-page">Black keys: performance (every page)</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table: Black keys: performance (every page) (Key, Effect, How it works)"><table><thead><tr><th>Key</th><th>Effect</th><th>How it works</th></tr></thead><tbody><tr><td>F#3</td><td>KICK ROLL</td><td>Hold. 16ths, then 32nds after one beat</td></tr><tr><td>G#3</td><td>SNARE ROLL</td><td>Hold. 16ths, 32nds, then 64ths, getting louder</td></tr><tr><td>A#3</td><td>CLAP ROLL</td><td>Hold. 16ths, then 32nds</td></tr><tr><td>C#4</td><td>KICK STOP</td><td>Tap to cut the kick; tap again to bring it back</td></tr><tr><td>D#4</td><td>DROP</td><td>Tap. From the next bar, two bars of the chosen drop, then the next section with a crash</td></tr><tr><td>F#4</td><td>TAPE STOP</td><td>Hold. The mix slows to a stop over 0.7 s</td></tr><tr><td>G#4</td><td>STUTTER</td><td>Hold. Repeats the 16th you pressed on, then 32nds</td></tr><tr><td>A#4</td><td>FILTER</td><td>Hold. The master low-pass closes over one bar</td></tr><tr><td>C#5</td><td>HORN</td><td>Tap. An air horn</td></tr><tr><td>D#5</td><td>DIVE</td><td>Hold. Hoover, stab, lead and FX bend down an octave</td></tr><tr><td>F#5</td><td>CRUSH</td><td>Hold. 6-bit, quarter sample rate, full drive</td></tr></tbody></table></div>
+<p>Hold GLO and press any key to set the song's root note. The kick, hoovers, stabs and leads follow it.</p>
+<h2 id="the-drops">The drops</h2>
+<p>Choose the drop with K1 on MAIN 2 (press HOME twice). RANDOM picks a different kind from the last one each time.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The drops (Drop, Bar 1, Bar 2)"><table><thead><tr><th>Drop</th><th>Bar 1</th><th>Bar 2</th></tr></thead><tbody><tr><td>SNARE ROLL</td><td>Snare 16ths and a riser</td><td>Snare 32nds, then 64ths; the kick rolls in 16ths and cuts out for the last beat</td></tr><tr><td>KICK ROLL</td><td>No pattern kick; kicks in quarters, then 8ths</td><td>16ths, then 32nds, climbing in pitch, then silence</td></tr><tr><td>BREAKDOWN</td><td>No kick, the filter closes</td><td>The snare comes back in 8ths, then 16ths, as the filter reopens</td></tr><tr><td>FILTER DOWN</td><td>The whole mix filters down</td><td>Down to about 150 Hz, a snare on every beat, the kick out for the last beat</td></tr><tr><td>STUTTER</td><td>The pattern and a riser</td><td>The audio stutters on a beat, then half a beat, a 16th, a 32nd</td></tr><tr><td>GAP + HORN</td><td>The pattern</td><td>No kick, snare or clap; a falling snare figure, then the dry sound cuts out and only the echoes and reverb are left. The next section lands with a horn</td></tr><tr><td>CLAP ROLL</td><td>Claps in 8ths, then 16ths</td><td>16ths, then 32nds with the snare</td></tr><tr><td>TOM FILL</td><td>The pattern</td><td>909 toms down the kit in 16ths, 32nds on the last beat</td></tr><tr><td>TAPE STOP</td><td>The pattern</td><td>The tape stops over the last two beats</td></tr><tr><td>HALF TIME</td><td>Kick on 1, snare on 3</td><td>The same, then a 32nd kick roll</td></tr><tr><td>RISER</td><td>The pattern and a riser</td><td>No kick; the snare in 16ths under the riser</td></tr><tr><td>UNISON ROLL</td><td>Kick and snare together in 8ths</td><td>16ths, then 32nds</td></tr></tbody></table></div>
+<p>In AUTO (ARP), the arrangement's own build sections use the chosen kind too. A DROP you press in AUTO plays over the current section, then moves to the arrangement's next section.</p>
+<h2 id="random-sequences">Random sequences</h2>
+<p>On the STEPS page, with HOOVER, STAB, LEAD or FX selected, press SEQ again. The new pattern replaces that part in the current section and stays in natural minor from the song's root, with chord tones (root, minor third, fifth) on the strong steps.</p>
+<ul><li>LEAD picks one of three: ACID (busy 16ths with accents, slides and octave jumps), ARP (chord tones up or up-and-down, moving i–VI or i–iv halfway through the bar), or RIFF (a 3-3-2 figure that answers itself and falls back to the root through the flat seventh).</li><li>HOOVER: two to four long held notes from a falling minor motif.</li><li>STAB: an offbeat, 3-3-2 or sparse rhythm over i–VI–VII, i–iv or i–VII.</li><li>FX: one to three hits.</li></ul>
+<p>Edit the result with the white keys and K2 (note), or press SEQ again for another.</p>
+<h2 id="pages">Pages</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Pages (Button, Page, K1, K2, K3, K4)"><table><thead><tr><th>Button</th><th>Page</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr></thead><tbody><tr><td>HOME</td><td>MAIN</td><td>TEMPO (100–250 BPM)</td><td>DRIVE (master)</td><td>FILTER (master low-pass)</td><td>SPACE (overall echo and reverb)</td></tr><tr><td>HOME again</td><td>MAIN 2</td><td>DROP (RANDOM or one of 12)</td><td>DELAY TIME (1/16, 1/8T, 1/8, 3/16)</td><td>FEEDBACK (0–90)</td><td>REVERB SIZE</td></tr><tr><td>SEQ</td><td>STEPS</td><td>VELOCITY</td><td>NOTE (-12 to +24)</td><td>SOUND</td><td>LEVEL</td></tr><tr><td>SEQ again</td><td>(tonal parts)</td><td>Generates a random pattern</td><td></td><td></td><td></td></tr><tr><td>EDIT</td><td>SOUND</td><td>SOUND (hold FX: TUNE)</td><td>DECAY / LENGTH</td><td>DRIVE</td><td>LEVEL</td></tr><tr><td>EDIT again</td><td>SOUND FX</td><td>DELAY send</td><td>REVERB send</td><td>PAN (L50 to R50)</td><td>PUMP (how much the kick ducks this part)</td></tr></tbody></table></div>
+<p>STEPS, SOUND and SOUND FX apply to the selected part (SELECT encoder). The page name shows top right; MAIN 2 and SOUND FX show in amber.</p>
+<div class="figs"><figure class="shot"><img src="img/screen-soundfx.png" alt="MAIN 2](img/screen-main2.png) ![SOUND FX" loading="lazy"><figcaption>MAIN 2](img/screen-main2.png) ![SOUND FX</figcaption></figure></div>
+<h3 id="effects">Effects</h3>
+<ul><li>Delay and reverb are sends: each part has its own amount, and the delay time, feedback and reverb size are shared by the whole song. SPACE scales both overall.</li><li>PUMP ducks a part on every kick and lets it swell back over about a beat at 140 BPM, the sidechain sound of techno and house. It has no effect on the kick itself. Try it on the stab, lead and hoover.</li><li>PAN uses a constant-loudness balance, so a sound panned hard doesn't jump in level.</li><li>A stereo chorus stays on the hoover and stab.</li></ul>
+<h2 id="the-sounds">The sounds</h2>
+<p>Every part has several models (K3 on STEPS, K1 on SOUND). The techno models are in the right-hand column.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The sounds (Part, Gabber and hardcore, Techno)"><table><thead><tr><th>Part</th><th>Gabber and hardcore</th><th>Techno</th></tr></thead><tbody><tr><td>KICK</td><td>RUFF 95, HUMANOID, BOUNCY, POWER, 909 DRIVE, ROTTERDAM</td><td>TECHNO 909, RUMBLE, INDUSTRIAL, SCHRANZ, ACID THUMP, 808 BOOM</td></tr><tr><td>SNARE</td><td>BREAK SNR, RUFF SNARE, HIPHOP, 909 SNARE, AMIGA, RIMSHOT</td><td>TECHNO SNR, NOISE SNR, 808 SNARE, METAL SNR</td></tr><tr><td>CLAP</td><td>909 CLAP, DIST CLAP, BIG CLAP, TIGHT</td><td>TECHNO CLAP, WAREHOUSE, 808 CLAP</td></tr><tr><td>HAT</td><td>909 CLOSED, DIST HAT, TICK, SHAKER</td><td>808 CLOSED, SCHRANZ HAT, NOISE TICK</td></tr><tr><td>OPEN</td><td>909 OPEN, RIDE, DIST OPEN, CRASH</td><td>TECHNO RIDE, 808 OPEN, SIZZLE</td></tr><tr><td>BREAK</td><td>AMEN KIT, THINK KIT, FUNKY KIT, 909 TOM, ZAP, METAL</td><td>CLANK, IND HIT, BONGO, COWBELL</td></tr><tr><td>HOOVER</td><td>WHAT THE, DOMINATOR, MENTASM, PIERCER, TEARING, DIVE</td><td>DARK HOOV, SCREECH</td></tr><tr><td>STAB</td><td>RAVE MINOR, HAPPY MAJOR, FIFTHS, ORGAN, ORCH HIT, JUNO, JUNO TEAR, INDUSTRIAL</td><td>DUB CHORD, SCHRANZ, METAL STAB</td></tr><tr><td>LEAD</td><td>SCREAM SAW, FILTER ARP, ACID, AMIGA CHIP, HAUNT BELL, RAVE PIANO</td><td>303 SQUARE, ACID DIST, RUMBLE BASS, BLIP SEQ</td></tr><tr><td>FX</td><td>POING, AIR HORN, SIREN, LASER, ALARM, RISER, ROBOT</td><td>NOISE UP, DOWNLIFT, IMPACT</td></tr></tbody></table></div>
+<p>On the three break kits, each step's note picks the hit: 0 is the kick, 1 the snare, 2 the hat.</p>
+<p>Techno starting points:</p>
+<ul><li>Acid: TECHNO 909 or ACID THUMP kick, 808 CLOSED hats on the off-beats, LEAD on ACID DIST or 303 SQUARE with a random ACID pattern, DELAY 1/8T.</li><li>Hard and industrial: RUMBLE or INDUSTRIAL kick at 140–150, SCHRANZ HAT in 16ths, METAL SNR or WAREHOUSE clap on 2 and 4, METAL STAB or SCHRANZ stab with PUMP 60–70.</li><li>Schranz: SCHRANZ kick, SCHRANZ HAT, CLANK or IND HIT percussion, DRIVE up.</li></ul>
+<h3 id="how-they-re-made-and-why">How they're made, and why</h3>
+<ul><li>The Ruffneck sound. Ruffneck Records mixed breakbeats, tearing Juno synths and heavily distorted kicks (<a href="https://www.discogs.com/label/1384-Ruffneck-Records">Discogs: Ruffneck Records</a>). In artcore, breakbeats run under the kick alongside acid lines, alarms, robotic vocals and warped, filtered leads (<a href="https://rateyourmusic.com/list/kaijusoup/artcore-reviews/">Rate Your Music: artcore reviews</a>). That same list describes "Get On Down" as having "filtered out arping leads which pair perfectly with the bouncy kickdrum and breakbeat", and "Humanoid" as leaning toward acidcore, with robotic vocals, alarms and knob-twisted filtered leads (<a href="https://rateyourmusic.com/list/kaijusoup/artcore-reviews/">Rate Your Music</a>). HUMANOID gets the ACID line and ROBOT voice, GET ON DOWN the BOUNCY kick and FILTER ARP, and every style has a break kit.</li><li>Predator. DJ Predator started on the Amiga in 1991 and is known for syncopated percussion, hip-hop cadences and dark atmospheres (<a href="https://technobeatscloud.com/en/scene/deejays/predator">Technobeatscloud</a>). He also has drum and bass leanings (<a href="https://partyflock.nl/artist/2860:Predator">Partyflock</a>), which is why the GET ON DOWN and FILLED POWER snares sit on break positions rather than a plain backbeat.</li><li>Kicks. Each kick is a sine with a fast pitch drop, pushed into one distortion and then gain-stacked into a hard clip, the "oversturen" approach of overloading a 909 through a mixer channel (<a href="https://www.reddit.com/r/gabber/comments/1p3pbto/production_101_the_audio_science_behind_hardcore/">r/gabber production thread</a>). A post envelope ends the body after about three 16ths, as measured on the records.</li><li>Break kits. These imitate a 90s sampler playing a breakbeat: a short tuned thud, a ringing snare with noise wires, and a short hat, reduced to 26 kHz and 12 bits. The thud is tuned well above the gabber kick, so the two don't fight.</li><li>FILTER ARP. A saw and a square through a resonant low-pass whose cutoff rises and falls over four bars, plus a short pluck on every note.</li><li>ROBOT. A buzz through two formant filters, changing vowel every 8th note and reduced to 4-bit samples, for the robotic vocal feel.</li><li>Hoovers and the Juno. The hoovers are modeled on the Roland Alpha Juno "What The" patch: a pulse-width-modulated saw, a square sub-oscillator, a pitch swoop into the note, and chorus (<a href="https://gearspace.com/threads/details-of-the-original-hoover-sound.1363539/">Gearspace</a>, <a href="https://musicproductionwiki.com/articles/how-to-recreate-the-hoover-sound">Music Production Wiki</a>). DOMINATOR adds a big upward swoop and a release dive (<a href="https://www.musicradar.com/how-to/how-to-design-a-dominator-style-hoover-sound-with-audiorealisms-redominator">MusicRadar</a>). JUNO TEAR is a detuned saw chord with a short downward pitch drop and the Juno-style chorus.</li><li>Mix. Everything goes through the same master distortion. The bus levels were set by measuring each part on its own and comparing the full mix to the records band by band.</li></ul>
+<h2 id="auto-arrangement">AUTO arrangement</h2>
+<p>Press ARP. The arrangement runs INTRO A (8 bars), MAIN B (16), BREAK C (8), a 2-bar drop, DROP D (16), MAIN B (8), BREAK C (8), a drop, DROP D (16), then back to MAIN, with crashes on the section starts and a kick roll into each break.</p>
+<h2 id="midi-clock">MIDI clock</h2>
+<p>HAKKE follows MIDI clock on USB or TRS. Start (FA) starts it from the top and stop (FC) stops it. The screen shows the incoming tempo with EXT.</p>
+<h2 id="installing">Installing</h2>
+<ol><li>Back up first. HAKKE can't read what another firmware saved.</li><li>Open <a href="https://thefirmwarehub.com/">The Firmware Hub</a> in Chrome or Edge, connect the FM-1 over USB with a data cable, press Connect FM-1 and then Install on the HAKKE card. It takes about a minute; keep the cable in until the FM-1 restarts.</li><li>To leave HAKKE, install any other firmware from the hub, or press Back to official V15.</li><li>If anything goes wrong, the <a href="https://thefirmwarehub.com/tools/rescue/">Firmware Hub rescue tools</a> can bring the FM-1 back.</li></ol>
+<h2 id="credits">Credits</h2>
+<p>Built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> (MPL-2.0). HAKKE is MPL-2.0. Copyright 2026 Daniel Zeug.</p>
+</main>
+</div>
+</body>
+</html>

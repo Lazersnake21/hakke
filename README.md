@@ -12,12 +12,12 @@ HAKKE is free, open-source firmware that turns the M-VAVE FM-1 into a 90s Rotter
 - Eleven black-key performance effects, and MIDI clock in over USB and TRS.
 - Every sound is synthesized. There are no samples.
 
-The full guide is in the [manual](docs/MANUAL.md).
+[Play it in the browser](https://lazersnake21.github.io/hakke/emu/), no FM-1 needed. The full guide is in the [manual](docs/MANUAL.md), and every control is on the [cheat sheet](docs/CHEATSHEET.md).
 
 ## Install
 
 1. Back up first. HAKKE keeps its songs in its own area of the flash and can't read projects saved by other firmwares.
-2. Open [The Firmware Hub](https://thefirmwarehub.com/) in Chrome or Edge, connect the FM-1 with a USB data cable, press Connect FM-1, then Install on the HAKKE card.
+2. Open [The Firmware Hub](https://thefirmwarehub.com/) or [HAKKE's own installer](https://lazersnake21.github.io/hakke/install/) in Chrome or Edge, connect the FM-1 with a USB data cable and press Install.
 3. To leave HAKKE, install another firmware from the hub or press Back to official V15.
 
 The package is also attached to each [release](../../releases) as `hakke-X.Y.fwsc`.
