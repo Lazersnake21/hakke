@@ -1,0 +1,21 @@
+# HAKKE build settings (tools/build.py)
+name = "HAKKE"
+id_prefix = "FM-1_42553"
+usb_manufacturer = "HAKKE"
+usb_product = "HAKKE FM-1"
+o2 = []
+words = "words.tsv"
+ble = false
+companion = true
+cpu2 = true
+cpu2_fallback = true
+tagline = "Gabber groovebox 1.0"
+repo = "https://github.com/Lazersnake21/hakke"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal."
+author = "Daniel Zeug"
+description = "A 90s Rotterdam gabber groovebox with techno sounds as an option. A 16-step sequencer with ten parts, eight song slots that save, twelve two-bar drops or random, random tonal patterns, per-sound delay, reverb, pan and kick pump, and eleven black-key performance effects. Every sound is synthesized."
+tags = ["drum-machine", "groovebox", "sequencer", "synth"]
+install = "https://thefirmwarehub.com/"
+site = ""
+screenshot = "docs/img/screen-main.png"

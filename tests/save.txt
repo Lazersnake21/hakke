@@ -1,0 +1,62 @@
+# the blank start; a pattern written, SAVE, the power off and on: still there. Two songs, a reboot, switching.
+wait 600
+expect playing 0
+expect song 0
+expect used 0
+expect steps 0
+tap PLAY
+wait 1000
+expect playing 1
+tap PLAY
+wait 50
+tap SEQ
+wait 30
+tapkey 0 100
+tapkey 7 100
+tapkey 14 100
+tapkey 21 100
+expect steps 4
+expect dirty 1
+tap SAVE
+wait 100
+expect dirty 0
+expect used 1
+power
+wait 600
+expect song 0
+expect used 1
+expect steps 4
+expect dirty 0
+# song 2: a blank one, two steps, saved
+turn PRESET 1
+tap REC
+wait 50
+expect song 1
+expect used 0
+expect steps 0
+tap SEQ
+wait 30
+tapkey 0 100
+tapkey 14 100
+expect steps 2
+tap SAVE
+wait 100
+reboot
+wait 600
+expect song 1
+expect steps 2
+turn PRESET -1
+tap REC
+wait 50
+expect song 0
+expect steps 4
+power
+wait 600
+expect song 0
+expect steps 4
+# unsaved changes do not survive the power
+tapkey 2 100
+expect steps 5
+power
+wait 600
+expect steps 4

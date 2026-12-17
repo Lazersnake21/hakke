@@ -1,0 +1,114 @@
+# DROP: two bars, then the next section (not D); every kind; free scroll over the sections
+wait 600
+tap PLAY
+wait 30
+expect pattern 0
+tapkey 10 100
+wait 1500
+expect build 0
+wait 1400
+expect build 1
+wait 1500
+expect build -1
+expect pattern 1
+tapkey 10 100
+wait 4400
+expect pattern 2
+# the scroll: two up at once, it waits for the bar's end and goes from C to A... (clamped at D), then back to A
+tap OCT+
+tap OCT+
+wait 30
+expect queued 3
+expect pattern 2
+wait 1500
+expect pattern 3
+wait 100
+turn ALGO -3 20
+expect queued 0
+wait 1500
+expect pattern 0
+# MAIN 2: K1 picks the drop; each kind in turn, two bars and on
+tap HOME
+expect page 0
+wait 30
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 0
+wait 3000
+expect pattern 1
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 1
+wait 3000
+expect pattern 2
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 2
+wait 3000
+expect pattern 3
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 3
+wait 3000
+expect pattern 0
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 4
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 5
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 6
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 7
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 8
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 9
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 10
+wait 3000
+turn K1 1
+tapkey 10 100
+wait 1500
+expect dropkind 11
+wait 3000
+# AUTO: a DROP pressed goes to the arrangement's next section
+tap ARP
+wait 3000
+expect sect 0
+tapkey 10 100
+wait 4300
+expect sect 1
+expect build -1
+# SEQ on a tonal part: random
+turn SELECT 8
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+tap PLAY

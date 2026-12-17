@@ -1,0 +1,29 @@
+# renders pattern D (the drop) of each style for the mix measurements
+wait 300
+tapkey 26 100
+tap PLAY
+wait 500
+wav m0.wav
+wait 8000
+wavstop
+turn PRESET 1
+tap REC
+tapkey 26 100
+wait 1500
+wav m1.wav
+wait 8000
+wavstop
+turn PRESET 1
+tap REC
+tapkey 26 100
+wait 1500
+wav m2.wav
+wait 8000
+wavstop
+turn PRESET 1
+tap REC
+tapkey 26 100
+wait 1500
+wav m3.wav
+wait 8000
+wavstop

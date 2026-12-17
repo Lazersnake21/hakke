@@ -1,0 +1,12 @@
+# the boot animation, then the main screen (blank)
+wait 200
+shot boot-1.png
+wait 500
+shot boot-2.png
+wait 1100
+shot boot-3.png
+wait 400
+shot boot-4.png
+wait 1000
+shot after.png
+expect playing 0
